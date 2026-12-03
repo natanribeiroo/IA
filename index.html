@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#02060d">
+    <title>PROMETHEUS // Protocolo de Singularity</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- AMBIENTE -->
+    <canvas id="space-canvas"></canvas>
+    <canvas id="particle-canvas"></canvas>
+
+    <div class="nebula"></div>
+    <div class="vignette"></div>
+    <div class="scanlines"></div>
+    <div class="noise"></div>
+
+    <!-- HUD SUPERIOR -->
+    <div class="hud hud-top">
+        <div class="hud-brand">
+            <span class="status-dot"></span>
+            <div>
+                <strong>PROMETHEUS</strong>
+                <small>BIO-SYNTHETIC EVOLUTIONARY INTERFACE SYSTEM</small>
+            </div>
+        </div>
+
+        <div class="hud-status">
+            <span>NEXUS</span>
+            <b>ONLINE</b>
+        </div>
+    </div>
+
+    <!-- TELA DE BOOT -->
+    <section id="boot-screen" class="screen boot-screen">
+        <div class="boot-grid"></div>
+
+        <div class="boot-content">
+            <div class="prometheus-symbol">
+                <div class="symbol-ring ring-1"></div>
+                <div class="symbol-ring ring-2"></div>
+                <div class="symbol-ring ring-3"></div>
+                <div class="symbol-core">
+                    <span>Ω</span>
+                </div>
+            </div>
+
+            <p class="boot-label">EXOPLANETARY BIOMECHANICAL RESEARCH</p>
+            <h1>PROMETHEUS</h1>
+            <p class="boot-title">PROTOCOLO DE SINGULARITY</p>
+
+            <div class="boot-log" id="boot-log">
+                Inicializando sequenciadores...
+            </div>
+
+            <div class="boot-progress">
+                <div id="boot-progress-bar"></div>
+            </div>
+
+            <button id="btn-init" class="primary-btn disabled" disabled>
+                INICIALIZAR SEQUÊNCIA
+            </button>
+        </div>
+    </section>
+
+    <!-- INTERFACE PRINCIPAL -->
+    <main id="main-interface" class="hidden">
+        <div class="ship-interface">
+
+            <!-- HUD LATERAL ESQUERDO -->
+            <aside class="side-panel left-panel">
+                <div class="panel-label">MISSION TELEMETRY</div>
+
+                <div class="system-status">
+                    <div class="status-line">
+                        <span>BIOMASSA</span>
+                        <strong>96%</strong>
+                    </div>
+                    <div class="mini-bar">
+                        <span style="width:96%"></span>
+                    </div>
+                </div>
+
+                <div class="system-status">
+                    <div class="status-line">
+                        <span>REDE NEURAL</span>
+                        <strong>91%</strong>
+                    </div>
+                    <div class="mini-bar">
+                        <span style="width:91%"></span>
+                    </div>
+                </div>
+
+                <div class="system-status">
+                    <div class="status-line">
+                        <span>CONTENÇÃO</span>
+                        <strong>99%</strong>
+                    </div>
+                    <div class="mini-bar">
+                        <span style="width:99%"></span>
+                    </div>
+                </div>
+
+                <div class="coordinates">
+                    <span>SISTEMA</span>
+                    <strong>KEPLER-442b</strong>
+                    <small>SETOR 04 // ESTAÇÃO HELIOS</small>
+                </div>
+            </aside>
+
+            <!-- NÚCLEO CENTRAL -->
+            <section class="main-stage">
+                <div class="top-console">
+                    <div>
+                        <span class="console-label">DIRETRIZ BIOÉTICA</span>
+                        <strong id="node-indicator">SITUAÇÃO 01 / 05</strong>
+                    </div>
+
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>CONVERGÊNCIA</span>
+                            <span id="progress-percent">20%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div id="progress-bar"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PAINEL HOLOGRÁFICO -->
+                <div id="question-card" class="question-card">
+                    <div class="card-corner corner-tl"></div>
+                    <div class="card-corner corner-tr"></div>
+                    <div class="card-corner corner-bl"></div>
+                    <div class="card-corner corner-br"></div>
+
+                    <div class="hologram-header">
+                        <span class="signal">
+                            <i></i>
+                            LINK SYNCHRONIZED
+                        </span>
+                        <span>PROMETHEUS // BIO-CORE</span>
+                    </div>
+
+                    <div class="question-orb">
+                        <div class="orb-ring ring-a"></div>
+                        <div class="orb-ring ring-b"></div>
+                        <div class="orb-ring ring-c"></div>
+                        <div class="orb-core">Ω</div>
+                    </div>
+
+                    <div class="question-content">
+                        <div class="speaker-label">
+                            <span class="speaker-icon">◈</span>
+                            PROMETHEUS
+                        </div>
+                        <p id="typewriter-text"></p>
+                        <span class="cursor"></span>
+                    </div>
+                </div>
+
+                <!-- ESCOLHAS -->
+                <div class="choices-heading">
+                    <span>INTERVENÇÃO EVOLUTIVA</span>
+                    <small>SELECIONE UM CAMINHO</small>
+                </div>
+
+                <div id="choices-grid" class="choices-grid"></div>
+
+                <!-- RELATÓRIO FINAL -->
+                <section id="final-report" class="final-report hidden">
+                    <div class="report-symbol">
+                        <div class="report-ring"></div>
+                        <div class="report-core">Ω</div>
+                    </div>
+
+                    <p class="report-overline">SIMULAÇÃO CONCLUÍDA</p>
+                    <h2>RELATÓRIO DO PROMETHEUS</h2>
+
+                    <p id="report-description" class="report-description"></p>
+
+                    <div class="score-area">
+                        <div class="score-block">
+                            <div class="score-title">
+                                <span>PRESERVAÇÃO BIOLÓGICA</span>
+                                <strong id="bio-value">0%</strong>
+                            </div>
+                            <div class="score-track">
+                                <div id="score-bio"></div>
+                            </div>
+                        </div>
+
+                        <div class="score-block">
+                            <div class="score-title">
+                                <span>TRANSHUMANISMO</span>
+                                <strong id="trans-value">0%</strong>
+                            </div>
+                            <div class="score-track">
+                                <div id="score-trans"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="final-message" id="final-message">
+                        Sintetizando perfil evolutivo...
+                    </div>
+
+                    <button id="btn-restart" class="primary-btn">
+                        REINICIAR SIMULAÇÃO
+                    </button>
+
+                    <button id="btn-clear-history" class="secondary-btn">
+                        APAGAR HISTÓRICO
+                    </button>
+                </section>
+            </section>
+
+            <!-- PAINEL DIREITO -->
+            <aside class="side-panel right-panel">
+                <div class="panel-label">PROMETHEUS CORE</div>
+
+                <div class="core-visual">
+                    <div class="core-orbit orbit-one"></div>
+                    <div class="core-orbit orbit-two"></div>
+                    <div class="core-orbit orbit-three"></div>
+                    <div class="core-center">Ω</div>
+                </div>
+
+                <div class="core-data">
+                    <div>
+                        <span>CONVERGÊNCIA</span>
+                        <strong id="convergence">38.4%</strong>
+                    </div>
+                    <div>
+                        <span>BIOÉTICA</span>
+                        <strong id="bioethics-status">MONITORANDO</strong>
+                    </div>
+                    <div>
+                        <span>ESPÉCIE</span>
+                        <strong id="species-status">HOMO SAPIENS</strong>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- NOTIFICAÇÃO -->
+    <div id="notification" class="notification">
+        <span class="notification-dot"></span>
+        <span id="notification-text">Diretriz registrada.</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
